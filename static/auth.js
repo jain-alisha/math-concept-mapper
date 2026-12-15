@@ -321,6 +321,28 @@
       return window.SpanConceptBank ? data.map(window.SpanConceptBank.row) : data;
     },
 
+    // Learning check-ins are scoped to one activity. RLS enforces visibility.
+    async listLearningSurveys(activityId) {
+      const { data, error } = await client.from('learning_survey_responses')
+        .select('*').eq('activity_id', activityId).order('submitted_at');
+      if (error) throw error;
+      return data;
+    },
+
+    async submitLearningSurvey(activityId, phase, answers) {
+      const { data, error } = await client.rpc('submit_learning_survey', {
+        p_activity: activityId, p_phase: phase, p_explain: answers.explain,
+        p_connect: answers.connect, p_apply: answers.apply, p_reflection: answers.reflection || '',
+      });
+      if (error) throw error;
+      return data;
+    },
+
+    async deleteLearningSurvey(id) {
+      const { error } = await client.from('learning_survey_responses').delete().eq('id', id);
+      if (error) throw error;
+    },
+
     // --- Activities: a teacher-defined assignment with its own concept
     // set, scoping Class Insights to "this specific assignment" instead of
     // a student's whole map history (see supabase-schema.sql). ---
