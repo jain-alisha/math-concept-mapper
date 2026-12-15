@@ -302,11 +302,18 @@ function renderClassList(container, classes) {
         activitiesUl.innerHTML = '';
         activities.forEach(a => {
           const aLi = document.createElement('li');
+          aLi.id = 'learning-activity-' + a.id;
           const link = document.createElement('a');
           link.href = a.preview_data ? `playground?share=${encodeMapForShare(a.preview_data)}&demoActivity=${a.id}` : `playground?activity=${a.id}`;
           link.textContent = a.name;
           aLi.appendChild(link);
           activitiesUl.appendChild(aLi);
+          if (window.SpanLearningSurvey) {
+            const checkin = document.createElement('div');
+            aLi.appendChild(checkin);
+            window.SpanLearningSurvey.renderStudent(checkin, a, cls.id.startsWith('sample-'));
+          }
+          if (window.location.hash === '#' + aLi.id) aLi.scrollIntoView?.({ block: 'center' });
         });
       } catch (e) {
         activitiesUl.innerHTML = '<li class="settings-empty">Could not load activities.</li>';
@@ -314,6 +321,7 @@ function renderClassList(container, classes) {
     };
 
     ul.appendChild(li);
+    if (window.location.hash.startsWith('#learning-activity-')) toggle.click();
   });
   container.appendChild(ul);
 }

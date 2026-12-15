@@ -1,0 +1,29 @@
+.learning-survey { color: var(--text); }
+.student-survey { margin: .8rem 0 1.4rem; padding: 1rem; border: 1px solid var(--border); border-radius: 10px; }
+.learning-survey .survey-heading { font-weight: 650; margin: .3rem 0 .6rem; }
+.learning-survey .hint { color: var(--text-secondary); font-size: .9rem; line-height: 1.55; }
+.survey-actions { display: flex; flex-wrap: wrap; gap: .6rem; margin: .8rem 0; }
+.learning-survey button { font: inherit; color: var(--text); background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: .65rem .9rem; cursor: pointer; min-height: 44px; }
+.learning-survey button:disabled { opacity: .6; cursor: wait; }
+.learning-survey button:focus-visible, .learning-survey summary:focus-visible { outline: 3px solid var(--brand); outline-offset: 3px; }
+.learning-survey details { margin-top: .8rem; }
+.learning-survey summary { cursor: pointer; padding: .35rem 0; }
+.survey-form h3 { font-size: 1.1rem; }
+.survey-form fieldset { border: 0; padding: 0; margin: 1.1rem 0; min-width: 0; }
+.survey-form legend { font-weight: 600; margin-bottom: .5rem; }
+.survey-scale { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .4rem; }
+.survey-scale label { display: flex; align-items: center; gap: .4rem; padding: .65rem; min-height: 48px; border: 1px solid var(--border); border-radius: 8px; font-size: .9rem; cursor: pointer; }
+.survey-scale label:has(input:checked) { background: var(--surface); color: var(--text); border-color: var(--brand); box-shadow: inset 0 0 0 1px var(--brand); }
+.survey-scale input { margin: 0; flex: 0 0 auto; }
+.survey-reflection-label { display: block; line-height: 1.5; }
+.survey-reflection-label textarea { display: block; width: 100%; box-sizing: border-box; padding: .6rem; margin: .5rem 0; font: inherit; color: var(--text); background: var(--surface); border: 1px solid var(--border); border-radius: 8px; resize: vertical; }
+.survey-reflection-label small { color: var(--text-secondary); }
+.survey-status { font-size: .9rem; }
+.survey-table-wrap { overflow-x: auto; }
+.learning-survey table { border-collapse: collapse; width: 100%; font-size: .9rem; }
+.learning-survey th, .learning-survey td { padding: .7rem .5rem; border-bottom: 1px solid var(--border); text-align: left; }
+.learning-survey caption { text-align: left; margin-bottom: .6rem; color: var(--text-secondary); }
+.survey-private-reflections li { margin: .7rem 0; overflow-wrap: anywhere; }
+.anonymous-projection .survey-private-reflections { display: none !important; }
+@media (max-width: 650px) { .survey-scale { grid-template-columns: repeat(2, minmax(0, 1fr)); } .student-survey { padding: .7rem; } }
+@media print { .survey-private-reflections { display: none !important; } .learning-survey button { display: none; } }

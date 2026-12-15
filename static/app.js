@@ -363,6 +363,11 @@ async function setupActivityContext(params) {
       banner.textContent = aiToolsDisabled
         ? `Working on: ${activity.name} · Disable map help: on`
         : `Working on: ${activity.name}`;
+      const checkinLink = document.createElement('a');
+      checkinLink.href = 'student' + (demoActivity ? '?sample=1' : '') + '#learning-activity-' + activity.id;
+      checkinLink.textContent = 'Learning check-in';
+      checkinLink.style.marginLeft = '1em';
+      banner.appendChild(checkinLink);
       banner.hidden = false;
     }
     const list = document.createElement('section'); list.id = 'activityConcepts';

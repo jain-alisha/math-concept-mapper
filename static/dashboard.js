@@ -1139,11 +1139,14 @@ function renderClassDashboard(wrap, cls, roster, maps, mapsWithData, curriculum,
   taughtCard.appendChild(taughtBody);
   wrap.appendChild(taughtCard);
 
+  const surveyCard = document.createElement('div');
+  surveyCard.className = 'dash-card';
+  wrap.appendChild(surveyCard);
   const rosterCard = document.createElement('div');
   rosterCard.className = 'dash-card';
   wrap.appendChild(rosterCard);
   const nav = document.createElement('nav'); nav.setAttribute('aria-label','Class dashboard sections');
-  [[activitiesCard,'Activities'],[insightsGrid,'Insights'],[glanceCard,'Student maps'],[taughtCard,'Topics taught'],[rosterCard,'Roster']].forEach(([section,label],i)=>{section.id='class-section-'+i; const a=document.createElement('a'); a.href='#'+section.id; a.textContent=label; nav.appendChild(a);});
+  [[activitiesCard,'Activities'],[insightsGrid,'Insights'],[glanceCard,'Student maps'],[taughtCard,'Topics taught'],[surveyCard,'Learning check-ins'],[rosterCard,'Roster']].forEach(([section,label],i)=>{section.id='class-section-'+i; const a=document.createElement('a'); a.href='#'+section.id; a.textContent=label; nav.appendChild(a);});
   nav.className='dashboard-sections'; wrap.prepend(nav);
 
   let taughtSet = new Set(cls.taught_topics || []);
@@ -1215,6 +1218,9 @@ function renderClassDashboard(wrap, cls, roster, maps, mapsWithData, curriculum,
       glanceGrid.innerHTML = '<p class="settings-empty">No students have joined yet.</p>';
     }
     renderClassInsights(summaryEl, insightsGrid, r, filteredMaps, curriculum, taughtSet, hrefFor, activity);
+    if (window.SpanLearningSurvey) window.SpanLearningSurvey.renderTeacher(surveyCard, activity, roster.length, {
+      sample: cls.id.startsWith('sample-'), anonymous,
+    });
     renderRosterCard(mapsForProjection(selectedActivityId ? filterMapsForActivity(maps, selectedActivityId) : maps, anonymous));
   }
 

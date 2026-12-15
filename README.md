@@ -161,3 +161,7 @@ daily expiry. Apply the current migrations in that guide
 after the base schema. Deploy the function/database before the new static UI.
 The concept bank now uses short noun labels with alignment metadata; see
 [Concept bank](docs/CONCEPT_BANK.md).
+
+## Learning check-ins
+
+Optional student surveys take three quick ratings before and after an activity, with one optional reflection afterward. Teachers can view matched changes for the selected activity. Apply the survey migration before deploying the static UI. See [Learning check-ins](docs/LEARNING_SURVEYS.md) for the questions, interpretation, access rules and deployment steps.
